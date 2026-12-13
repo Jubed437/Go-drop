@@ -35,11 +35,11 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
 
-    # Database
+    # Database — DATABASE_URL is used directly; POSTGRES_* are optional convenience vars
     POSTGRES_SERVER: str = "localhost"
     POSTGRES_PORT: int = 5432
     POSTGRES_USER: str = "postgres"
-    POSTGRES_PASSWORD: str
+    POSTGRES_PASSWORD: Optional[str] = None
     POSTGRES_DB: str = "gohop_db"
     
     # Defaults to SQLite if postgres is not yet spun up
